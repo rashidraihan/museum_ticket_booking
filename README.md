@@ -53,5 +53,3 @@ PHP 8 (mysqli, prepared statements), MySQL / MariaDB, HTML, CSS. No framework.
 - No ticket pricing, payment or confirmation emails.
 - No limit on how many visitors can book the same day.
 
-## Team
-Group coursework project. Contributors: Raihan Rashid and two teammates (add their names if they agree).
