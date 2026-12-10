@@ -2,6 +2,7 @@
 
 A web app where visitors create an account, log in and book museum tickets. Built as a university coursework project (group project, North South University) with **PHP and MySQL**, then cleaned up afterwards: bugs fixed, security hardened, UI polished.
 
+**Live demo:** https://dacca-car-museum.infinityfree.me
 
 ## Screenshots
 
