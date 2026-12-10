@@ -2,6 +2,21 @@
 
 A web app where visitors create an account, log in and book museum tickets. Built as a university coursework project (group project, North South University) with **PHP and MySQL**, then cleaned up afterwards: bugs fixed, security hardened, UI polished.
 
+
+## Screenshots
+
+| Home | Booking form |
+|---|---|
+| ![Home](screenshots/1-home.png) | ![Booking form](screenshots/4-booking-form.png) |
+
+| Register | Log in |
+|---|---|
+| ![Register](screenshots/2-register.png) | ![Log in](screenshots/3-login.png) |
+
+**Booking confirmation with reference number**
+
+![Booking confirmed](screenshots/5-booking-confirmed.png)
+
 ## Features
 - Register and log in (passwords hashed with `password_hash`)
 - Ticket booking form with server-side validation and a booking reference number
@@ -52,4 +67,3 @@ PHP 8 (mysqli, prepared statements), MySQL / MariaDB, HTML, CSS. No framework.
 - No admin page yet to view or manage bookings (the analytics queries are run directly in SQL).
 - No ticket pricing, payment or confirmation emails.
 - No limit on how many visitors can book the same day.
-
