@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/mail.php';
 require_login();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -14,8 +15,9 @@ if (!csrf_valid($_POST['csrf'] ?? null)) {
     $errors[] = 'Your session expired. Please submit the form again.';
 }
 
+// The booking always belongs to the logged-in account: the email is not taken from the form.
+$email    = (string) $_SESSION['usermail'];
 $name     = trim($_POST['name'] ?? '');
-$email    = trim($_POST['email'] ?? '');
 $phone    = trim($_POST['phone'] ?? '');
 $address  = trim($_POST['address'] ?? '');
 $location = trim($_POST['location'] ?? '');
@@ -24,9 +26,6 @@ $visitors = filter_var($_POST['visitors'] ?? '', FILTER_VALIDATE_INT, ['options'
 
 if (text_length($name) < 2 || text_length($name) > 100) {
     $errors[] = 'Please enter your name (2 to 100 characters).';
-}
-if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 255) {
-    $errors[] = 'Please enter a valid email address.';
 }
 if (!preg_match('/^[0-9+\-\s]{7,20}$/', $phone)) {
     $errors[] = 'Please enter a valid phone number.';
@@ -50,7 +49,7 @@ if (!$date || $date->format('Y-m-d') !== $arrivals) {
 
 if ($errors) {
     $_SESSION['book_errors'] = $errors;
-    $_SESSION['book_old'] = compact('name', 'email', 'phone', 'address', 'location', 'arrivals') + ['visitors' => (string) ($_POST['visitors'] ?? '')];
+    $_SESSION['book_old'] = compact('name', 'phone', 'address', 'location', 'arrivals') + ['visitors' => (string) ($_POST['visitors'] ?? '')];
     header('Location: book.php');
     exit;
 }
@@ -60,8 +59,14 @@ $stmt = $conn->prepare(
 );
 $stmt->bind_param('sssssis', $name, $email, $phone, $address, $location, $visitors, $arrivals);
 $stmt->execute();
-$_SESSION['book_ok'] = $conn->insert_id;
+$id = (int) $conn->insert_id;
 $stmt->close();
 
-header('Location: book.php');
+// Confirmation email (never blocks the booking if it fails).
+$_SESSION['mail_status'] = send_booking_email([
+    'id' => $id, 'name' => $name, 'email' => $email, 'location' => $location,
+    'visitors' => $visitors, 'arrivals' => $arrivals,
+]);
+
+header('Location: ticket.php?id=' . $id . '&new=1');
 exit;

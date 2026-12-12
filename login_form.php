@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
     if ($row && password_verify($pass, $row['password'])) {
         session_regenerate_id(true);
         $_SESSION['usermail'] = $email;
-        $next = $_SESSION['after_login'] ?? 'header.php';
+        $next = $_SESSION['after_login'] ?? 'account.php';
         unset($_SESSION['after_login']);
         header('Location: ' . $next);
         exit;
@@ -33,9 +33,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Log in | The Dacca Automobile Museum</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body class="auth auth-login">
+
+<a href="home.php" class="home-logo" aria-label="Home"><img src="images/logo-light.png" alt="The Dacca Automobile Museum" height="60"></a>
 
 <div class="form-container">
 

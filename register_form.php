@@ -12,8 +12,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
 
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 255) {
         $errors[] = 'Please enter a valid email address.';
-    } elseif (strlen($pass) < 8) {
-        $errors[] = 'Password must be at least 8 characters.';
+    } elseif ($problems = password_problems($pass)) {
+        $errors[] = 'Password needs ' . implode(', ', $problems) . '.';
     } elseif ($pass !== $cpass) {
         $errors[] = 'Passwords do not match.';
     } else {
@@ -51,9 +51,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
    <meta http-equiv="X-UA-Compatible" content="IE=edge">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>Create account | The Dacca Automobile Museum</title>
-   <link rel="stylesheet" href="css/style.css">
+   <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body class="auth auth-register">
+
+<a href="home.php" class="home-logo" aria-label="Home"><img src="images/logo-light.png" alt="The Dacca Automobile Museum" height="60"></a>
 
 <div class="form-container">
 
@@ -64,13 +66,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
          <span class="error-msg"><?= e($msg) ?></span>
       <?php endforeach; ?>
       <input type="email" name="usermail" placeholder="Email address" class="box" required maxlength="255" value="<?= e($email) ?>" autocomplete="email">
-      <input type="password" name="password" placeholder="Password (min. 8 characters)" class="box" required minlength="8" autocomplete="new-password">
+      <input type="password" name="password" placeholder="Password" class="box" required minlength="8" autocomplete="new-password" id="pw">
+      <ul class="pw-rules" id="pw-rules">
+         <li data-rule="len">At least 8 characters</li>
+         <li data-rule="upper">One uppercase letter</li>
+         <li data-rule="num">One number</li>
+      </ul>
       <input type="password" name="cpassword" placeholder="Confirm password" class="box" required minlength="8" autocomplete="new-password">
       <input type="submit" value="Register" class="form-btn" name="submit">
       <p class="switch">Already have an account? <a href="login_form.php">Log in</a></p>
    </form>
 
 </div>
+
+<script>
+(function () {
+   var pw = document.getElementById('pw');
+   var rules = {
+      len: function (v) { return v.length >= 8; },
+      upper: function (v) { return /[A-Z]/.test(v); },
+      num: function (v) { return /[0-9]/.test(v); }
+   };
+   function check() {
+      document.querySelectorAll('#pw-rules li').forEach(function (li) {
+         li.classList.toggle('ok', rules[li.dataset.rule](pw.value));
+      });
+   }
+   pw.addEventListener('input', check);
+   check();
+})();
+</script>
 
 </body>
 </html>

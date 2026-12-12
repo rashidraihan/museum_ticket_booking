@@ -6,8 +6,7 @@ require_login();
 // One-time messages left by book_form.php
 $errors = $_SESSION['book_errors'] ?? [];
 $old    = $_SESSION['book_old'] ?? [];
-$ref    = $_SESSION['book_ok'] ?? null;
-unset($_SESSION['book_errors'], $_SESSION['book_old'], $_SESSION['book_ok']);
+unset($_SESSION['book_errors'], $_SESSION['book_old']);
 
 $val = static fn (string $key, string $default = ''): string => e($old[$key] ?? $default);
 ?>
@@ -17,21 +16,12 @@ $val = static fn (string $key, string $default = ''): string => e($old[$key] ?? 
    <meta charset="UTF-8">
    <meta http-equiv="X-UA-Compatible" content="IE=edge">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Book tickets | The Dacca Automobile Museum</title>
-   <link rel="stylesheet" href="style1.css">
+   <title>Book Museum | The Dacca Automobile Museum</title>
+   <link rel="stylesheet" href="style1.css?v=3">
 </head>
 <body>
 
-<!-- header section starts  -->
-<section class="header">
-   <a href="home.php"><img src="images/white2.png" alt="The Dacca Automobile Museum" class="brand"></a>
-   <nav class="navbar">
-      <a href="home.php">Home</a>
-      <a href="header.php">My Account</a>
-      <a href="logout.php">Log out</a>
-   </nav>
-</section>
-<!-- header section ends -->
+<?php site_header(); ?>
 
 <div class="heading" style="background:url(images/auto8.png) no-repeat">
    <h1>Book Now</h1>
@@ -41,12 +31,6 @@ $val = static fn (string $key, string $default = ''): string => e($old[$key] ?? 
 <section class="booking">
 
    <h1 class="heading-title">The Dacca Automobile Museum</h1>
-
-   <?php if ($ref !== null): ?>
-      <div class="alert alert-success">
-         Booking confirmed. Your reference number is <strong>MUS-<?= str_pad((string) (int) $ref, 6, '0', STR_PAD_LEFT) ?></strong>. Please keep it for your visit.
-      </div>
-   <?php endif; ?>
 
    <?php foreach ($errors as $msg): ?>
       <div class="alert alert-error"><?= e($msg) ?></div>
@@ -62,8 +46,9 @@ $val = static fn (string $key, string $default = ''): string => e($old[$key] ?? 
          </div>
 
          <div class="inputBox">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="Enter your email" required maxlength="255" value="<?= $val('email', $_SESSION['usermail']) ?>">
+            <label for="email">Email (your account)</label>
+            <input type="email" id="email" value="<?= e($_SESSION['usermail']) ?>" readonly class="readonly">
+            <small class="hint">Your ticket and confirmation are sent here.</small>
          </div>
 
          <div class="inputBox">

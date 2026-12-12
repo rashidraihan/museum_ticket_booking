@@ -8,12 +8,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/functions.php';
 
-$configFile = __DIR__ . '/config.php';
-if (!is_file($configFile)) {
-    http_response_code(500);
-    exit('Configuration missing: copy config.sample.php to config.php and enter your database details.');
-}
-$config = require $configFile;
+$config = app_config();
 
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 

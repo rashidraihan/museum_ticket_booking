@@ -121,7 +121,7 @@ section{
 }
 
 .header .brand{
-   height: 9rem;
+   height: 62px;
    width: auto;
    display: block;
 }
@@ -134,6 +134,8 @@ section{
    border-bottom: .2rem solid transparent;
    transition: border-color .2s;
 }
+
+.header .navbar a:first-child{ margin-left: 0; }
 
 .header .navbar a:hover{
    border-bottom-color: var(--main-color);
@@ -216,12 +218,136 @@ section{
 @media (max-width:768px){
    .heading h1{ font-size: 4.4rem; }
    .header .navbar a{ margin-left: 1.4rem; font-size: 1.4rem; }
-   .header .brand{ height: 5.5rem; }
+   .header .brand{ height: 46px; }
    .booking .book-form .form-actions{ justify-content: stretch; }
    .booking .book-form .form-actions .btn{ flex: 1; text-align: center; }
 }
 
 @media (max-width:450px){
    html{ font-size: 50%; }
+   .header{ flex-wrap: wrap; row-gap: .6rem; }
+   .header .brand{ height: 42px; }
    .heading-title{ font-size: 3rem; }
+}
+
+/* ---------- shared page bits ---------- */
+
+.page-title{
+   font-size: 3.6rem;
+   font-weight: 600;
+   color: var(--black);
+}
+
+.readonly{ background: #f1f1f1 !important; color: #555 !important; cursor: not-allowed; }
+.hint{ display: block; margin-top: .6rem; font-size: 1.2rem; color: #777; }
+
+/* ---------- account page ---------- */
+
+.account{ max-width: 110rem; margin: 0 auto; }
+
+.account-top{
+   display: flex; flex-wrap: wrap; gap: 2rem;
+   align-items: center; justify-content: space-between;
+   margin-bottom: 3rem;
+}
+.account-email{ font-size: 1.5rem; color: var(--light-black); margin-top: .4rem; }
+.account-actions{ display: flex; gap: 1.2rem; flex-wrap: wrap; }
+
+.stats{
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   gap: 2rem;
+   margin-bottom: 4rem;
+}
+.stat{
+   background: var(--white);
+   border-top: .5rem solid var(--main-color);
+   border-radius: 1.2rem;
+   box-shadow: var(--box-shadow);
+   padding: 2.4rem 2rem;
+   text-align: center;
+}
+.stat .num{ display: block; font-size: 5rem; font-weight: 600; line-height: 1.1; }
+.stat .lbl{ display: block; font-size: 1.4rem; color: var(--light-black); margin-top: .6rem; }
+
+.section-title{ font-size: 2.4rem; font-weight: 600; margin-bottom: 2rem; }
+
+.booking-list{ display: grid; gap: 1.6rem; }
+.booking-card{
+   display: flex; flex-wrap: wrap; gap: 1.6rem;
+   align-items: center; justify-content: space-between;
+   background: var(--white);
+   border: var(--border);
+   border-left: .6rem solid var(--main-color);
+   border-radius: 1.2rem;
+   padding: 2rem 2.4rem;
+   box-shadow: var(--box-shadow);
+}
+.bc-ref{ font-size: 1.4rem; font-weight: 600; letter-spacing: .1rem; color: var(--light-black); margin-right: 1rem; }
+.bc-main h3{ font-size: 2.2rem; margin: .6rem 0 .2rem; }
+.bc-main p{ font-size: 1.5rem; color: var(--light-black); }
+.bc-name{ font-size: 1.3rem !important; margin-top: .2rem; }
+
+.badge{ display: inline-block; font-size: 1.2rem; font-weight: 500; padding: .2rem 1rem; border-radius: 2rem; }
+.badge-up{ background: var(--ok-bg); color: var(--ok); }
+.badge-past{ background: #ececec; color: #666; }
+
+.empty{
+   background: var(--white); border: .1rem dashed #bdbdbd; border-radius: 1.2rem;
+   text-align: center; padding: 4rem 2rem;
+}
+.empty p{ font-size: 1.7rem; color: var(--light-black); margin-bottom: 1.6rem; }
+
+/* ---------- ticket page ---------- */
+
+.ticket-wrap{ max-width: 110rem; margin: 0 auto; }
+.ticket-wrap .page-title{ margin-bottom: 2rem; }
+
+#ticket{
+   display: block;
+   width: 100%;
+   height: auto;
+   border-radius: 2.4rem;
+   box-shadow: 0 1.6rem 4rem rgba(0,0,0,.28);
+}
+
+.ticket-actions{ display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: 2.6rem; }
+.ticket-note{ margin-top: 1.4rem; font-size: 1.4rem; color: var(--light-black); }
+
+@media print{
+   @page{ size: landscape; margin: 10mm; }
+   body{ background: #fff; }
+   .header, .no-print{ display: none !important; }
+   .ticket-wrap{ padding: 0; max-width: none; }
+   #ticket{ box-shadow: none; width: 100%; }
+   *{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ---------- QR check page ---------- */
+
+.verify-page{ min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem; background: #eee; }
+.verify-card{
+   width: 100%; max-width: 46rem; background: #fff; border-radius: 1.4rem;
+   box-shadow: 0 2rem 5rem rgba(0,0,0,.2); padding: 3rem 3rem 3.4rem; text-align: center;
+   border-top: .7rem solid var(--main-color);
+}
+.verify-card .brand{ width: min(34rem, 100%); height: auto; margin-bottom: 1.6rem; }
+.verify-card h1{ font-size: 3rem; margin-bottom: 1.6rem; }
+.verify-card.good h1{ color: var(--ok); }
+.verify-card.warn{ border-top-color: #e0a100; }
+.verify-card.warn h1{ color: #9a6b00; }
+.verify-card.bad{ border-top-color: var(--danger); }
+.verify-card.bad h1{ color: var(--danger); }
+.verify-card dl{ text-align: left; font-size: 1.6rem; }
+.verify-card dt{ color: #777; font-size: 1.3rem; margin-top: 1.2rem; }
+.verify-card dd{ font-weight: 600; }
+
+@media (max-width:768px){
+   .page-title{ font-size: 2.8rem; }
+   .stats{ grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+   .stat{ padding: 1.6rem .8rem; }
+   .stat .num{ font-size: 3.6rem; }
+   .stat .lbl{ font-size: 1.2rem; }
+   .booking-card .btn{ width: 100%; text-align: center; }
+   .ticket-actions .btn{ flex: 1 1 40%; text-align: center; }
 }

@@ -21,10 +21,13 @@ nav{
     width: 100%;
     align-items: center;
     flex-wrap: wrap;
-    padding: 5px 0;
+    padding: 26px 0 5px;
 }
 .logo{
-    width: 250px ;
+    width: 340px;
+    max-width: 100%;
+    height: auto;
+    display: block;
     cursor: pointer;
 }
 
@@ -131,8 +134,18 @@ nav ul li a.nav-cta:hover{
 
 @media (max-width: 900px){
     .container{ padding: 0 5%; }
-    .logo{ width: 170px; }
+    .logo{ width: 280px; }
+    nav{ padding-top: 20px; }
     nav ul{ padding-right: 0; }
     nav ul li{ margin: 8px 14px; }
     .text-box h1{ font-size: 44px; line-height: 48px; margin-left: 0; }
+}
+
+@media (max-width: 520px){
+    nav{ padding-top: 16px; }
+    .logo{ width: 230px; }
+    nav ul{ flex-basis: 100%; text-align: left; padding-right: 0; margin-top: 4px; }
+    nav ul li{ margin: 8px 18px 8px 0; }
+    nav ul li a.nav-cta{ padding: 8px 16px; }
+    .text-box h1{ font-size: 34px; line-height: 38px; }
 }
